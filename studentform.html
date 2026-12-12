@@ -1,0 +1,148 @@
+<style>
+    #form1 {
+        margin: 30px;
+        background-color: lightgrey;
+        box-shadow: 0px 0px 30px 0px black;
+        color: black;
+    }
+
+    #form tr {
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        margin: 5px;
+        display: inline-flex;
+        justify-content: center;
+        text-align: center;
+        align-items: center;
+    }
+
+    #form1 select{
+        width: 100%;
+        background-color: transparent;
+    }
+    #form1 input{
+        background-color: transparent;
+    }
+    #save {
+        width: 100%;
+        text-align: center;
+        background-color: lightgreen;
+    }
+
+    #rows {
+        justify-content: center;
+        text-align: center;
+    }
+
+    td button {
+        width: 100%;
+        text-align: center;
+    }
+
+    #form2 {
+        position: absolute;
+        right: 30%;
+    }
+
+    #form2 td {
+        padding: 5px;
+    }
+    #form2 button{
+        background-color: red;
+    }
+    body {
+        background-color: lightblue;
+    }
+</style>
+
+<body>
+    <section>
+        <center>
+            <table id="form1" border="1" align="center">
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" placeholder="saravana.." class="input" id="name"></td>
+                </tr>
+                <tr>
+                    <td>Age</td>
+                    <td><input type="number" class="input" id="age"></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <select name="COURSE" id="course">
+                            <option value="">--SELECT COURSE--</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AI&DS">AI&DS</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td><input type="radio" name="Gender" value="Male" class="Gender">
+                        <label form="m">Male</label>
+                        <input type="radio" name="Gender" value="Female" class="Gender">
+                        <label form="f">Female</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td><input type="email" placeholder="example@gmail.com" id="email" class="input"></td>
+                </tr>
+                <td colspan="2" align="center">
+                    <button id="Save">Save</button>
+                </td>
+            </table>
+        </center>
+    </section>
+    <section>
+        <table id="form2" border="2">
+            <tr>
+                <td>
+                    <strong>NAME</strong>
+                </td>
+                <td><strong>AGE</strong></td>
+                <td><strong>COURSE</strong></td>
+                <td><strong>GENDER</strong></td>
+                <td><strong>EMAIL</strong></td>
+                <td><strong>ACTION</strong></td>
+            </tr>
+            <tbody id="rows">
+                <tr id="data">
+                    <td>saravana</td>
+                    <td>20</td>
+                    <td>CSE</td>
+                    <td>Male</td>
+                    <td>saravana1976@gmail.com</td>
+                    <td><button onclick="Delete(event)">Delete</button></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </section>
+</body>
+<script>
+    //select name,age,Gender,email,Save,rows
+        var rows = document.getElementById("rows")
+        var save = document.getElementById("Save")
+    save.addEventListener("click", function () {
+        var name = document.getElementById("name")
+        var age = document.getElementById("age")
+        var course = document.getElementById("course")
+        var gender = document.querySelector('input[name="Gender"]:checked')
+        var email = document.getElementById("email")
+        var tr = document.createElement("tr")
+        tr.setAttribute("id", "data")
+        tr.innerHTML = `<td>${name.value}</td>
+        <td>${age.value}</td>
+        <td>${course.value}</td>
+        <td>${gender ? gender.value : ""}</td>
+        <td>${email.value}</td>
+        <td><button onclick='Delete(event)'>Delete</button></td>`
+        rows.append(tr)
+    })
+    function Delete(event){
+        event.target.parentElement.parentElement.remove()
+    }
+
+</script>
