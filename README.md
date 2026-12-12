@@ -11,28 +11,9 @@ A simple, responsive student registration form built with HTML, CSS, and JavaScr
 
 ## Technologies Used
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
-
-## Getting Started
-
-1. Clone the repository:
-
-   ```bash
-   git clone <repository-url>
-   ```
-
-2. Open the project folder:
-
-   ```bash
-   cd Exectypo
-   ```
-
-3. Open `studentform.html` in any modern web browser.
-
-You can also use the VS Code Live Server extension for automatic page reloads during development.
-
 ## Usage
 
 1. Enter the student's name and age.
@@ -56,7 +37,3 @@ Exectypo/
 - Store records in local storage
 - Add editing functionality
 - Improve the layout for mobile devices
-
-## License
-
-This project is open source. Add a license file if you plan to publish it publicly.
